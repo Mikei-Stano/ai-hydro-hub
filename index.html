@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive simulation prototype for the AIHydroHUB operations overview."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>AIHydroHUB · Operations overview</title>
+    <link rel="stylesheet" href="./styles.css?v=5" />
+    <script src="./app.js?v=7" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="AIHydroHUB, home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5C16.2 10.1 8 18.5 8 25.1a12 12 0 0 0 24 0C32 18.5 23.8 10.1 20 3.5Z" />
+              <path d="M13.5 25.5c0 3.6 2.9 6.5 6.5 6.5" />
+              <path d="M12 17.5h16M10.5 21.5h19" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>AIHydro<span>HUB</span></strong>
+            <small>WATER OPERATIONS</small>
+          </span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <p class="side-label">WORKSPACE</p>
+        <label class="sr-only" for="site-select">Select location</label>
+        <div class="site-select-wrap">
+          <span class="site-icon" aria-hidden="true">⌖</span>
+          <select id="site-select" aria-label="Select location">
+            <option value="devin" selected>Devín profile · 2025 archive</option>
+            <option value="vdg">Gabčíkovo hydropower plant</option>
+          </select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </div>
+
+        <p class="side-label nav-label">OVERVIEW</p>
+        <nav class="primary-nav" id="primary-nav">
+          <button class="nav-item active" type="button" data-view="control">
+            <span class="nav-icon" data-icon="grid" aria-hidden="true"></span>
+            <span>Control center</span>
+            <span class="nav-pulse" aria-hidden="true"></span>
+          </button>
+          <button class="nav-item" type="button" data-view="assets">
+            <span class="nav-icon" data-icon="layers" aria-hidden="true"></span>
+            <span>Assets</span>
+          </button>
+          <button class="nav-item" type="button" data-view="plans">
+            <span class="nav-icon" data-icon="clipboard" aria-hidden="true"></span>
+            <span>Plans</span>
+            <span class="nav-count">1</span>
+          </button>
+          <button class="nav-item" type="button" data-view="execution">
+            <span class="nav-icon" data-icon="activity" aria-hidden="true"></span>
+            <span>Execution</span>
+          </button>
+          <button class="nav-item" type="button" data-view="diagram">
+            <span class="nav-icon" data-icon="map" aria-hidden="true"></span>
+            <span>Flow diagram</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="system-card">
+          <div class="system-card-top">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>SYSTEM STATUS</span>
+          </div>
+          <strong>Simulation environment</strong>
+          <p>Not connected to operational systems.</p>
+          <div class="system-card-foot">
+            <span class="system-lock" aria-hidden="true">◇</span>
+            Read-only
+          </div>
+        </div>
+        <div class="profile">
+          <div class="profile-avatar" aria-hidden="true">OP</div>
+          <div class="profile-copy">
+            <strong>Operations team</strong>
+            <span>Analytical mode</span>
+          </div>
+          <span class="profile-more" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span class="breadcrumb-muted">AIHydroHUB</span>
+            <span class="breadcrumb-separator">/</span>
+            <span id="breadcrumb-current">Control center</span>
+          </div>
+          <div class="topbar-actions">
+            <div class="demo-badge"><span aria-hidden="true">◈</span><span id="mode-badge">ARCHIVE · NOT LIVE</span></div>
+            <div class="topbar-divider"></div>
+            <div class="clock-wrap">
+              <span class="clock-icon" aria-hidden="true">◷</span>
+              <span id="utc-clock">UTC --:--:--</span>
+            </div>
+            <button
+              class="icon-button theme-toggle"
+              id="theme-toggle"
+              type="button"
+              aria-label="Switch to dark theme"
+              aria-pressed="false"
+              title="Switch theme"
+            >
+              <span id="theme-icon" aria-hidden="true">☾</span>
+            </button>
+            <button class="icon-button help-button" type="button" aria-label="About the prototype" data-action="about">?</button>
+          </div>
+        </header>
+
+        <main class="content" id="app-content" tabindex="-1">
+          <noscript>
+            <p class="noscript-message">Enable JavaScript to use the interactive prototype.</p>
+          </noscript>
+        </main>
+      </div>
+    </div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root"></div>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "ai-hydro-hub-prototype",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/test_browser.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
